@@ -1,0 +1,14 @@
+name: Validate Open Catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run catalog validator
+        run: python3 tools/validate.py
