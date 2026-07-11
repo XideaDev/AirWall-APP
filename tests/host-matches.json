@@ -1,0 +1,14 @@
+[
+  {
+    "host": "api.openai.com",
+    "expectedMatchType": "domainSuffix",
+    "expectedLabels": ["Community", "AI Service", "API"],
+    "expectedSourceFile": "AI_Rules.lsr"
+  },
+  {
+    "host": "setup.icloud.com",
+    "expectedMatchType": "domainSuffix",
+    "expectedLabels": ["Community", "Apple", "Account"],
+    "expectedSourceFile": "Apple.lsr"
+  }
+]
