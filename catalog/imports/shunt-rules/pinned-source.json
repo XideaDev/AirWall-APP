@@ -1,0 +1,10 @@
+{
+  "id": "shunt-rules",
+  "name": "Shunt_Rules",
+  "kind": "upstreamImport",
+  "url": "https://github.com/Keviin560/Shunt_Rules",
+  "branch": "main",
+  "pinnedCommit": "seed-preview",
+  "enabled": true,
+  "licenseGrant": "authorized"
+}

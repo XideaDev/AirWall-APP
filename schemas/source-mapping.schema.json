@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Open Catalog source mappings",
+  "description": "Per-file import + labeling policy for a catalog source directory.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "sourceID", "path", "enabled", "defaultDecisionLabel", "defaultCategoryLabels",
+      "defaultRiskLabels", "defaultSourceLabels", "confidence", "importPolicy", "reviewPolicy"
+    ],
+    "properties": {
+      "sourceID": { "type": "string", "minLength": 1 },
+      "path": { "type": "string", "minLength": 1, "description": "Rule file relative to this source directory." },
+      "enabled": { "type": "boolean" },
+      "defaultDecisionLabel": { "type": "string", "description": "Must exist in catalog/labels.json 'decision'." },
+      "defaultCategoryLabels": { "type": "array", "items": { "type": "string" } },
+      "defaultRiskLabels": { "type": "array", "items": { "type": "string" } },
+      "defaultSourceLabels": { "type": "array", "items": { "type": "string" } },
+      "confidence": { "type": "string", "enum": ["official", "community", "unverified"] },
+      "importPolicy": { "type": "string", "enum": ["supportedRulesOnly", "allRules"] },
+      "reviewPolicy": { "type": "string", "enum": ["none", "broadRules", "keywordRules", "all"] }
+    }
+  }
+}

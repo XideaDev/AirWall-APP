@@ -1,0 +1,6 @@
+{
+  "decision": ["Official", "Community", "Unverified", "Risky", "User Allowed", "User Blocked"],
+  "category": ["Ads", "Tracking", "AI Service", "Media", "API", "CDN", "Account", "Push", "Analytics", "Payment", "Apple"],
+  "source": ["Apple", "OpenAI", "Shunt_Rules", "GitHub", "Google", "Microsoft", "AI"],
+  "risk": ["IP Only", "Private IP", "Unusual Port", "Broad Keyword", "Low Confidence"]
+}

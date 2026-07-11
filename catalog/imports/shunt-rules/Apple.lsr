@@ -1,0 +1,4 @@
+# Seed fixture for Open Catalog import preview.
+DOMAIN,www.apple.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-REGEX,^.*apple.com$

@@ -1,0 +1,26 @@
+[
+  {
+    "sourceID": "shunt-rules",
+    "path": "Apple.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["Apple", "Account"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Shunt_Rules", "Apple"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "broadRules"
+  },
+  {
+    "sourceID": "shunt-rules",
+    "path": "AI_Rules.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["AI Service", "API"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Shunt_Rules", "AI"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "keywordRules"
+  }
+]

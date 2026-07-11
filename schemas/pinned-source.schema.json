@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Open Catalog pinned source",
+  "description": "Describes one upstream/source repository a catalog import directory tracks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "url", "branch", "pinnedCommit", "enabled", "licenseGrant"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "enum": ["official", "community", "upstreamImport", "local"] },
+    "url": { "type": "string", "format": "uri" },
+    "branch": { "type": "string", "minLength": 1 },
+    "pinnedCommit": { "type": "string", "minLength": 1 },
+    "enabled": { "type": "boolean" },
+    "licenseGrant": { "type": "string", "minLength": 1 }
+  }
+}
