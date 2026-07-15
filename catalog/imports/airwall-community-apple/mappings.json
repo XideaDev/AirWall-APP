@@ -1,0 +1,74 @@
+[
+  {
+    "sourceID": "airwall-community-apple",
+    "path": "Apple.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["Apple"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Apple", "Airwall Community"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "broadRules"
+  },
+  {
+    "sourceID": "airwall-community-apple",
+    "path": "AppleID.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["Apple", "Account"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Apple", "Airwall Community"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "none"
+  },
+  {
+    "sourceID": "airwall-community-apple",
+    "path": "iCloud.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["Apple"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Apple", "Airwall Community"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "keywordRules"
+  },
+  {
+    "sourceID": "airwall-community-apple",
+    "path": "AppleMusic.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["Apple", "Media"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Apple", "Airwall Community"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "none"
+  },
+  {
+    "sourceID": "airwall-community-apple",
+    "path": "AppStore.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["Apple", "Payment"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Apple", "Airwall Community"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "none"
+  },
+  {
+    "sourceID": "airwall-community-apple",
+    "path": "AppleTV.lsr",
+    "enabled": true,
+    "defaultDecisionLabel": "Community",
+    "defaultCategoryLabels": ["Apple", "Media"],
+    "defaultRiskLabels": [],
+    "defaultSourceLabels": ["Apple", "Airwall Community"],
+    "confidence": "community",
+    "importPolicy": "supportedRulesOnly",
+    "reviewPolicy": "none"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "id": "airwall-community-apple",
+  "name": "Airwall Community · Apple",
+  "kind": "community",
+  "url": "https://airwall.app/catalog/community/apple",
+  "branch": "main",
+  "pinnedCommit": "initial",
+  "enabled": true,
+  "licenseGrant": "authorized"
+}
