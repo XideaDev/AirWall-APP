@@ -8,7 +8,43 @@
   {
     "host": "setup.icloud.com",
     "expectedMatchType": "domainSuffix",
+    "expectedLabels": ["Community", "Apple"],
+    "expectedSourceFile": "iCloud.lsr"
+  },
+  {
+    "host": "appleid.apple.com",
+    "expectedMatchType": "domain",
     "expectedLabels": ["Community", "Apple", "Account"],
+    "expectedSourceFile": "AppleID.lsr"
+  },
+  {
+    "host": "music.apple.com",
+    "expectedMatchType": "domainSuffix",
+    "expectedLabels": ["Community", "Apple", "Media"],
+    "expectedSourceFile": "AppleMusic.lsr"
+  },
+  {
+    "host": "apps.apple.com",
+    "expectedMatchType": "domain",
+    "expectedLabels": ["Community", "Apple", "Payment"],
+    "expectedSourceFile": "AppStore.lsr"
+  },
+  {
+    "host": "tv.apple.com",
+    "expectedMatchType": "domainSuffix",
+    "expectedLabels": ["Community", "Apple", "Media"],
+    "expectedSourceFile": "AppleTV.lsr"
+  },
+  {
+    "host": "www.apple.com",
+    "expectedMatchType": "domainSuffix",
+    "expectedLabels": ["Community", "Apple"],
     "expectedSourceFile": "Apple.lsr"
+  },
+  {
+    "host": "hls.itunes.apple.com",
+    "expectedMatchType": "domain",
+    "expectedLabels": ["Community", "Apple", "Media"],
+    "expectedSourceFile": "AppleTV.lsr"
   }
 ]

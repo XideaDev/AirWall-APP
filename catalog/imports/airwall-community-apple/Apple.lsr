@@ -1,0 +1,7 @@
+# Apple official ecosystem — root domain and infrastructure CDNs.
+# apple.com covers 90% of Apple's public-facing services; more-specific
+# sibling files (AppleID / iCloud / AppleMusic / AppleTV / AppStore) win
+# by most-specific match when a request belongs to a specific product.
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,mzstatic.com

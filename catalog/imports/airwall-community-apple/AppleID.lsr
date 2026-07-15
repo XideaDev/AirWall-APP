@@ -1,0 +1,5 @@
+# Apple ID — sign-in endpoints. Exact DOMAIN wins over Apple.lsr's SUFFIX.
+DOMAIN,appleid.apple.com
+DOMAIN,appleid.cdn-apple.com
+DOMAIN,gsa.apple.com
+DOMAIN,idmsa.apple.com
