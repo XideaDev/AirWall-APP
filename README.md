@@ -23,7 +23,7 @@
 | 通道 | 内容源 | 编辑方式 |
 |---|---|---|
 | 🏢 **官方库** | 权威规则(Apple / OpenAI / Google 官方公布的地址范围) | 后台 AdminWeb 直接编辑 |
-| 🌍 **社区库(本仓)** | 社区贡献 + 上游导入(如 Loon 的 Shunt Rules) | GitHub Pull Request |
+| 🌍 **社区库(本仓)** | 社区贡献 + 上游 `.lsr` 规则集导入 | GitHub Pull Request |
 
 **本仓属于社区通道** —— 是**协作和审阅界面**,不是生产信任根。Airwall 客户端从不直接信任本仓的原始文件,只信任 Airwall 后台**编译并 Ed25519 签名**过的规则包。
 
@@ -62,9 +62,9 @@ AirWall-APP/
 │       ├── airwall-community-apple/    # Apple 精选规则(社区)
 │       │   ├── pinned-source.json      # 来源元信息(id / name / kind / url)
 │       │   ├── mappings.json           # 每个 .lsr 文件的标签映射
-│       │   ├── AppleID.lsr             # 规则文件(Loon 风格)
+│       │   ├── AppleID.lsr             # `.lsr` 规则文件
 │       │   └── ...
-│       └── shunt-rules/         # Loon Shunt_Rules 上游导入
+│       └── shunt-rules/         # 上游第三方规则集导入
 ├── tests/
 │   └── host-matches.json        # 🧪 host → 期望匹配的黑白名单
 ├── schemas/
@@ -94,9 +94,9 @@ git checkout -b feat/add-<source-name>
 **选路径**:
 
 - 单条纯社区规则 → `catalog/community/<your-rule>.lsr`
-- 从上游整体导入(Loon / Clash 规则集)→ `catalog/imports/<source-id>/`,每个 pack 一个目录
+- 从上游整体导入第三方 `.lsr` 规则集 → `catalog/imports/<source-id>/`,每个 pack 一个目录
 
-**规则格式(Loon `.lsr`)**:每行一条,`#` 注释。
+**规则格式(`.lsr`)**:每行一条,`#` 注释。
 
 | 类型 | 例子 | 备注 |
 |---|---|---|
