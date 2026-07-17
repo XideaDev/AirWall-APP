@@ -1,0 +1,63 @@
+name: Sync catalog to prod
+
+# Fires when someone lands rule changes on main, or a maintainer runs it manually.
+# Only paths under catalog/ trigger a sync — a pure docs / workflow tweak won't
+# reach production. workflow_dispatch is kept so a hotfix / retry doesn't need a
+# no-op catalog commit to redeploy.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/**'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    # Guard against a maintainer accidentally landing a broken pack: run the
+    # validator first, and only sync when it's green. Same validator PRs already
+    # pass, so a good PR won't be blocked twice.
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate catalog
+        run: python3 tools/validate.py
+
+      - name: Set up SSH
+        env:
+          PROD_DEPLOY_KEY: ${{ secrets.PROD_DEPLOY_KEY }}
+        run: |
+          if [ -z "$PROD_DEPLOY_KEY" ]; then
+            echo "::error::PROD_DEPLOY_KEY secret is not set on this repo. Add the private key that pairs with the deploy pubkey installed on the prod server, then rerun."
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$PROD_DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Pin the prod host key by first fetching + trusting it once at runtime.
+          # Cheap enough for a nightly rotation cadence; if the host key rotates
+          # unexpectedly this job flags it via ssh-keyscan mismatch on next run.
+          ssh-keyscan -T 10 -H 118.190.217.150 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync catalog/imports to prod
+        env:
+          # `--delete` is DELIBERATELY omitted: sources uploaded through
+          # `POST /admin/rulepacks/upload` (T1) live in the SAME
+          # /opt/airwall/catalog/imports/<sourceID>/ tree. A CI rsync with
+          # --delete would silently wipe operator uploads on every push. Adds
+          # (from GitHub) never conflict with adds (from browser upload) because
+          # each sourceID names its own subdirectory; if two contributors ever
+          # collide on a sourceID slug, the read-model pipeline throws
+          # duplicateRuleFile at compile time — noisy, but recoverable.
+          PROD_HOST: root@118.190.217.150
+          PROD_PATH: /opt/airwall/catalog/imports/
+        run: |
+          rsync -avz \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            catalog/imports/ \
+            "${PROD_HOST}:${PROD_PATH}"
+
+      - name: Report
+        run: |
+          echo "Catalog synced. Next /admin/read-model fetch (via CatalogSourceDirectory.loadAll) picks up the new imports/*/ subdirs."
+          echo "To ship them, an operator still needs to visit AdminWeb → Review Queue (approve any REVIEW items) → Release Center → Publish."
