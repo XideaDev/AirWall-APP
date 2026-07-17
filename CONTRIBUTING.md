@@ -19,7 +19,7 @@ not "shipped to users". Rules reach users only after Airwall's signed publish.
 
 ## Rule format
 
-Rule files use the Loon-style `.lsr` format: one `TYPE,VALUE` per line, `#` for
+Rule files use the `.lsr` format: one `TYPE,VALUE` per line, `#` for
 comments.
 
 | Type | Example | Status |
